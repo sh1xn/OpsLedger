@@ -1,5 +1,6 @@
 """FastAPI HTTP boundary. Browser receives no provider key and cannot write orders directly."""
 from pathlib import Path
+import os
 import time
 from fastapi import FastAPI, Request, Response, HTTPException
 from fastapi.responses import FileResponse
@@ -120,7 +121,10 @@ def create_app(settings=None):
     return app
 
 # Lazy ASGI entrypoint avoids creating an unused default DB when importing tests.
-app=create_app() if __name__=='__main__' else None
+app = create_app() if (
+    __name__ == "__main__"
+    or os.getenv("OPSLEDGER_ASGI") == "true"
+) else None
 if __name__=='__main__':
     import uvicorn
     uvicorn.run(app,host='127.0.0.1',port=8000)
