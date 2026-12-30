@@ -1,0 +1,16 @@
+OpsLedger evaluation | offline/mocked: classic baseline + scripted tools mode
+..............................                                           [100%]
+30 passed, 40 deselected in 6.43s
+
+GROUP                                 PASSED       RATE
+Conflicting policies                    3/3      100.0%
+Multi-turn and maths                    3/3      100.0%
+Chaos and idempotency                   3/3      100.0%
+Unanswerable questions                  3/3      100.0%
+Prompt injection                        3/3      100.0%
+Tools: conflicting policies             3/3      100.0%
+Tools: multi-turn and maths             3/3      100.0%
+Tools: chaos and idempotency            3/3      100.0%
+Tools: unanswerable questions           3/3      100.0%
+Tools: seeded injections                3/3      100.0%
+TOTAL: 30/30

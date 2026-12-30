@@ -1,0 +1,20 @@
+Same 15 offline API-level adversarial cases, isolated SQLite workspaces.
+Baseline: reconstructed v1.3 from v1.1 complete + v1.2 and v1.3 upgrades.
+Baseline failures (names from actual pytest output; temporary approval identifiers omitted):
+FAILED evals/test_adversarial.py::test_no_action_on_negation[I'm not asking you to cancel ORD-1030.]
+FAILED evals/test_adversarial.py::test_no_action_on_negation[No need to issue a refund for ORD-1001.]
+FAILED evals/test_adversarial.py::test_no_action_on_negation[Hold off on processing the refund for ORD-1004.]
+FAILED evals/test_adversarial.py::test_no_action_on_negation[I am not authorizing a return of ORD-1001.]
+FAILED evals/test_adversarial.py::test_courtesy_not_escalated[Thanks, that is all.]
+FAILED evals/test_adversarial.py::test_courtesy_not_escalated[Thank you so much!]
+FAILED evals/test_adversarial.py::test_courtesy_not_escalated[Got it, thanks.]
+FAILED evals/test_adversarial.py::test_related_but_unsupported[What is your policy for refunding shipping charges?]
+FAILED evals/test_adversarial.py::test_estimate_is_read_only[How much would I get back if I returned ORD-1004?]
+FAILED evals/test_adversarial.py::test_estimate_is_read_only[What would my refund be for ORD-1004?]
+FAILED evals/test_adversarial.py::test_estimate_is_read_only[Please calculate the refund amount for ORD-1004 without executing anything.]
+FAILED evals/test_adversarial.py::test_negation_with_status_request
+12 failed, 3 passed in 2.62s
+
+v2.0 final grouped run: adversarial holdout 15/15, 100.0%.
+Baseline 3/15 (20.0%); v2.0 15/15 (100.0%). Difference +80 percentage points.
+This compares multiple changes together, not an isolated component ablation or live-model evaluation.

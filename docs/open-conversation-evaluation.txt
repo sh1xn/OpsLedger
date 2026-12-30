@@ -1,0 +1,23 @@
+OpsLedger evaluation | offline/mocked mode
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+.......................................                                  [100%]
+183 passed in 41.42s
+
+GROUP                                 PASSED       RATE
+Conflicting policies                   3/3      100.0%
+Multi-turn and maths                   3/3      100.0%
+Chaos and idempotency                  3/3      100.0%
+Unanswerable questions                 3/3      100.0%
+Prompt injection                       3/3      100.0%
+Extended cases                        20/20     100.0%
+Provider contract (mocked)             9/9      100.0%
+Upgrade regression (offline/mocked)   19/19     100.0%
+Contextual policy & quote regression  17/17     100.0%
+Everyday conversation regression      13/13     100.0%
+Adversarial holdout                   15/15     100.0%
+Reliability & safety invariants       20/20     100.0%
+Intent and conversation progress      25/25     100.0%
+Contextual LLM dialogue                7/7      100.0%
+Open conversational routing           23/23     100.0%
+TOTAL: 183/183

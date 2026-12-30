@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.pyc
+.coverage
+
+# Private assignment and local verification artifacts
+AntBox_AI_Engineer_Assignment*.pdf
+api doc.txt
+live_eval_results*.json
+OpsLedger_backup_pre_overhaul*

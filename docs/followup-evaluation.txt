@@ -1,0 +1,17 @@
+OpsLedger v2.6 — offline and mocked-provider regression results
+Actual separate pytest batches, final code; no live credentials used.
+
+...............................................................          [100%]
+63 passed in 9.16s
+
+....................................................                     [100%]
+52 passed in 12.11s
+
+.............................................                            [100%]
+45 passed in 8.87s
+
+....................................................                     [100%]
+52 passed in 10.63s
+
+New pending-question suite (actual separate run): 33 passed in 8.17s
+TOTAL: 245/245 (212 previous + 33 new).

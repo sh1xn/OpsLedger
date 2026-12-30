@@ -1,0 +1,34 @@
+OpsLedger evaluation | offline/mocked: classic baseline + scripted tools mode
+........................................................................ [ 23%]
+........................................................................ [ 47%]
+........................................................................ [ 70%]
+........................................................................ [ 94%]
+.................                                                        [100%]
+305 passed in 83.91s (0:01:23)
+
+GROUP                                 PASSED       RATE
+Conflicting policies                    3/3      100.0%
+Multi-turn and maths                    3/3      100.0%
+Chaos and idempotency                   3/3      100.0%
+Unanswerable questions                  3/3      100.0%
+Prompt injection                        3/3      100.0%
+Extended cases                         20/20     100.0%
+Provider contract (mocked)              9/9      100.0%
+Upgrade regression (offline/mocked)    19/19     100.0%
+Contextual policy & quote regression   17/17     100.0%
+Everyday conversation regression       13/13     100.0%
+Adversarial holdout                    15/15     100.0%
+Reliability & safety invariants        20/20     100.0%
+Intent and conversation progress       25/25     100.0%
+Contextual LLM dialogue                 7/7      100.0%
+Open conversational routing            23/23     100.0%
+Flexible input and contextual selection  29/29     100.0%
+Pending questions and conversational follow-ups  33/33     100.0%
+Conversational reply validation         5/5      100.0%
+Tools: conflicting policies             3/3      100.0%
+Tools: multi-turn and maths             3/3      100.0%
+Tools: chaos and idempotency            3/3      100.0%
+Tools: unanswerable questions           3/3      100.0%
+Tools: seeded injections                3/3      100.0%
+Tools: additional scripted regressions  40/40     100.0%
+TOTAL: 305/305

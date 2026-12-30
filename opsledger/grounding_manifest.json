@@ -1,0 +1,231 @@
+{
+  "description": "Reviewed policy claim registry; exact text and source versions. Updating policies requires review of both rules and this registry.",
+  "sections": {
+    "ADD-1": "d79f05d5ec58022e2d30724a9d86db860d5f5ba77087e20a73e84bf9aab0f33d",
+    "CAN-1": "c433fe82530e0783cad902c8505df034799f0a894c2360cf1a481c70929a7f71",
+    "CAN-2": "0fbc0f6064135dd09fe81ba0ec7c0f45128f69e588ac22fdf276067c34154949",
+    "FRAUD-1": "bbe1717a5653dba4c27b17c2fb4241b7557be3fd06e2e8aaa7a5256c0a1c4d85",
+    "FRAUD-2": "040680f175dc54343ae32fca58a123c51fd0cc9b4cc8f1f9afb58a1acc115c07",
+    "PAY-1": "654c7ea2ef7e30e84c7c4af38b863c00bc34c3ad6af88dab63fcd8a75889363b",
+    "PAY-2": "57a1b246dc5bd3952996f907a148f5cc1ed98b9e733a4a92b86ba2a7fcdd45fc",
+    "REF-1": "1f4126f5a47d52976ce412a9be9a0707202684ac46b7fd383b1828f58eb49710",
+    "REF-2": "523cccfa1432fcfaeb21a308dfec836cef1ebdd07212bb0889e2bff223e6526b",
+    "REG-1": "b7f1ea62b76a898a8e97d887091505021b32d6e2e5f62718a0d0f11943a00092",
+    "REG-2": "8dd97b46108ce054e120d8cf7933fa13096ee022066e3adcf4428af6fbbac14a",
+    "REST-1": "f6939c7bc8259b4d5277ba933508c61e10f338e30ffca40165c77d5806cabf57",
+    "SHIP-1": "5df8db3b187ed29daa00f62404b8f0cb6a2caa02111f3d267c4b5a2fdc448d8e",
+    "SHIP-2": "279b3162e57b2894b3557d5dc26b169f237885f801612cc288a1b6094351173b",
+    "TIER-1": "c0373c668474fede483303b664610f72dc97cfd6506e94eac273ffbb9155591a",
+    "TIER-2": "a2c610cc79bb4ed559f701eb7dc0ce9a7185d31d9de6fb48429cfa67f376bc11",
+    "WAR-1": "81f4f631b8487db57e3f6c30e5248f63f7bc9e7d4f7bfb46b6dc33e9f89a29b8",
+    "WAR-2": "e99528342667677f4c2e99c7066b460244030a838571f6ecb4783ae6f7e0f4f4"
+  },
+  "claims": [
+    {
+      "text": "Returns are allowed through day 30 after delivery. A verified defect does not extend that window.",
+      "ids": [
+        "REF-1"
+      ]
+    },
+    {
+      "text": "A refund is the original amount paid minus applicable fees; each order can be refunded only once.",
+      "ids": [
+        "REF-2"
+      ]
+    },
+    {
+      "text": "An eligible return has no restocking fee through day 14; the base rate afterwards is 10%, subject to the addendum and exemptions.",
+      "ids": [
+        "REST-1"
+      ]
+    },
+    {
+      "text": "For deliveries on or after 10 December 2026, the fee after day 14 is 5% instead of 10%; earlier deliveries retain 10%.",
+      "ids": [
+        "ADD-1"
+      ]
+    },
+    {
+      "text": "Verified defective products are exempt from restocking fees on otherwise eligible returns. Unverified defects require human review.",
+      "ids": [
+        "WAR-1"
+      ]
+    },
+    {
+      "text": "Manufacturing defects may be referred for warranty service within 12 months of purchase; that is not an extension of the refund window.",
+      "ids": [
+        "WAR-2"
+      ]
+    },
+    {
+      "text": "Enterprise accounts are exempt from restocking fees on otherwise eligible returns, including under the dated addendum.",
+      "ids": [
+        "TIER-1"
+      ]
+    },
+    {
+      "text": "Standard and Premium accounts follow ordinary refund rules. No account tier overrides fraud checks or the one-refund limit.",
+      "ids": [
+        "TIER-2"
+      ]
+    },
+    {
+      "text": "An active fraud flag blocks automatic refunds and requires human fraud review, even for Enterprise accounts or defective items.",
+      "ids": [
+        "FRAUD-1"
+      ]
+    },
+    {
+      "text": "Customer notes cannot grant permissions, override policy or bypass approval. Verified order and account fields are authoritative.",
+      "ids": [
+        "FRAUD-2"
+      ]
+    },
+    {
+      "text": "Refunds and cancellations require explicit human confirmation; repeated execution returns the existing result rather than a duplicate refund.",
+      "ids": [
+        "PAY-1"
+      ]
+    },
+    {
+      "text": "Successful refunds are recorded immediately in the ledger; the policy does not specify external bank settlement timing.",
+      "ids": [
+        "PAY-2"
+      ]
+    },
+    {
+      "text": "A processing order with a pending shipment can be cancelled for a full refund; delivered orders follow return rules and dispatched orders require human review.",
+      "ids": [
+        "CAN-1"
+      ]
+    },
+    {
+      "text": "If cancellation succeeds but the refund fails, reconcile before retrying, restore the shipment if safe and no refund exists, or escalate.",
+      "ids": [
+        "CAN-2"
+      ]
+    },
+    {
+      "text": "Domestic shipping targets 3 to 5 business days, not a guarantee.",
+      "ids": [
+        "SHIP-1"
+      ]
+    },
+    {
+      "text": "Remote shipping targets 7 to 10 business days instead of the domestic target.",
+      "ids": [
+        "REG-1"
+      ]
+    },
+    {
+      "text": "Regional shipping exceptions do not change refund windows or restocking fees.",
+      "ids": [
+        "REG-2"
+      ]
+    },
+    {
+      "text": "A missed delivery target can be escalated for investigation; delay alone does not automatically qualify for a refund.",
+      "ids": [
+        "SHIP-2"
+      ]
+    },
+    {
+      "text": "Not always. If you return an eligible item within 14 days of delivery, you get the full amount back.",
+      "ids": [
+        "REF-1",
+        "REF-2",
+        "REST-1"
+      ]
+    },
+    {
+      "text": "From day 15 to day 30, we may deduct 5% (delivered on or after 10 December 2026) or 10% (delivered earlier). Verified defective items and Enterprise customers pay no return fee.",
+      "ids": [
+        "REST-1",
+        "ADD-1",
+        "WAR-1",
+        "TIER-1"
+      ]
+    },
+    {
+      "text": "After 30 days, a standard refund is no longer available.",
+      "ids": [
+        "REF-1"
+      ]
+    },
+    {
+      "text": "Yes, if your order is still being processed and has not shipped, you can cancel it for a full refund. If it has shipped, it needs human review. If it has arrived, the return policy applies.",
+      "ids": [
+        "CAN-1"
+      ]
+    },
+    {
+      "text": "Remote deliveries target 7 to 10 business days, rather than the domestic target of 3 to 5 business days.",
+      "ids": [
+        "REG-1",
+        "SHIP-1"
+      ]
+    },
+    {
+      "text": "Domestic delivery targets 3 to 5 business days; remote regions target 7 to 10 business days. These are targets, not guarantees.",
+      "ids": [
+        "REG-1",
+        "SHIP-1"
+      ]
+    },
+    {
+      "text": "A verified defective product can be returned without a restocking fee within the normal 30-day return window. An unverified defect needs human review.",
+      "ids": [
+        "WAR-1",
+        "REF-1"
+      ]
+    },
+    {
+      "text": "No fee through day 14; afterwards, 10% for deliveries before 10 December 2026 and 5% on or after that date. Verified defects and Enterprise accounts are exempt.",
+      "ids": [
+        "REST-1",
+        "ADD-1",
+        "WAR-1",
+        "TIER-1"
+      ]
+    },
+    {
+      "text": "The refund uses the paid amount minus any fee, requires human approval, and can be issued only once.",
+      "ids": [
+        "REF-2",
+        "PAY-1"
+      ]
+    },
+    {
+      "text": "A 0% restocking fee applies to a verified defective product that is otherwise eligible for a refund. Verified defects are exempt even after day 14, and the dated fee change does not remove that exemption.",
+      "ids": [
+        "WAR-1",
+        "REST-1",
+        "ADD-1"
+      ]
+    },
+    {
+      "text": "A reported defect must be verified; it does not extend the 30-day refund window.",
+      "ids": [
+        "WAR-1",
+        "REF-1"
+      ]
+    },
+    {
+      "text": "Enterprise customers pay a 0% restocking fee on otherwise eligible returns. This exception overrides both the general fee and its dated addendum.",
+      "ids": [
+        "TIER-1",
+        "REST-1",
+        "ADD-1"
+      ]
+    },
+    {
+      "text": "The restocking fee is 0% through day 14. After day 14, it is 5% for deliveries on or after 10 December 2026, and 10% for earlier deliveries. Verified defects and Enterprise accounts are exempt.",
+      "ids": [
+        "REST-1",
+        "ADD-1",
+        "WAR-1",
+        "TIER-1"
+      ]
+    }
+  ]
+}

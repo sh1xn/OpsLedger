@@ -1,0 +1,50 @@
+..F...........FF....                                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_return_boundary[30-190000] ________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3197f28690>, days = 30
+expected = 190000
+
+    @pytest.mark.parametrize('days,expected',[ (14,200000),(15,190000),(30,190000),(31,None)])
+    def test_return_boundary(client,days,expected):
+        db=client.app.state.db; w=client.cookies.get('opsledger_session')
+        with db.session(w,write=True) as s:
+            o=s.get(Order,(w,'ORD-1001')); o.delivered=db.settings.demo_date-timedelta(days=days)
+        r=chat(client,'Refund ORD-1001 for a regular return.')
+        if expected is None: assert not r['approval'] and r['escalated']
+>       else: assert r['approval']['amount_paise']==expected
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 180000 == 190000
+
+evals/test_extended.py:16: AssertionError
+________________________ test_unknown_gift_card_policy _________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3196dac490>
+
+    def test_unknown_gift_card_policy(client):
+>       r=chat(client,'What is the refund policy for gift cards?'); assert r.get('escalated') and not r['citations']
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (None)
+E        +  where None = <built-in method get of dict object at 0x7f3196b8c700>('escalated')
+E        +    where <built-in method get of dict object at 0x7f3196b8c700> = {'approval': None, 'citations': [{'document': 'Refund Policy', 'id': 'REF-1', 'text': 'Delivered orders may be returne...l restocking rule and its fee addendum.', 'title': 'Enterprise exception'}], 'duration_ms': 1.94, 'mode': 'local', ...}.get
+
+evals/test_extended.py:59: AssertionError
+________________________ test_unknown_escalation_record ________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3197f97020>
+
+    def test_unknown_escalation_record(client):
+        r=chat(client,'Does the company offer international insurance?'); assert r.get('escalated')
+>       assert any(e['id']==r.get('escalation_id') for e in ledger(client)['escalations'])
+E       assert False
+E        +  where False = any(<generator object test_unknown_escalation_record.<locals>.<genexpr> at 0x7f3196bc3760>)
+
+evals/test_extended.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED evals/test_extended.py::test_return_boundary[30-190000] - assert 180000 == 190000
+FAILED evals/test_extended.py::test_unknown_gift_card_policy - AssertionError: assert (None)
+ +  where None = <built-in method get of dict object at 0x7f3196b8c700>('escalated')
+ +    where <built-in method get of dict object at 0x7f3196b8c700> = {'approval': None, 'citations': [{'document': 'Refund Policy', 'id': 'REF-1', 'text': 'Delivered orders may be returne...l restocking rule and its fee addendum.', 'title': 'Enterprise exception'}], 'duration_ms': 1.94, 'mode': 'local', ...}.get
+FAILED evals/test_extended.py::test_unknown_escalation_record - assert False
+ +  where False = any(<generator object test_unknown_escalation_record.<locals>.<genexpr> at 0x7f3196bc3760>)
+3 failed, 17 passed in 1.93s

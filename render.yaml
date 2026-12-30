@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: opsledger
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-postgres.txt
+    startCommand: uvicorn app:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: AGENT_MODE
+        value: tools
+      - key: REQUIRE_LLM
+        value: 'true'
+      - key: GROUNDING_JUDGE
+        value: 'true'
+      - key: LLM_RPM
+        value: '8'
+      - key: BACKUP_LLM_RPM
+        value: '4'
+      - key: SECURE_COOKIE
+        value: 'true'
+      - key: DEMO_DATE
+        value: '2026-12-30'
