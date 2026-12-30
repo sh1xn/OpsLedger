@@ -123,7 +123,8 @@ def create_app(settings=None):
 # Lazy ASGI entrypoint avoids creating an unused default DB when importing tests.
 app = create_app() if (
     __name__ == "__main__"
-    or os.getenv("OPSLEDGER_ASGI") == "true"
+    or os.getenv("OPSLEDGER_ASGI", "").strip().lower() == "true"
+    or os.getenv("VERCEL") == "1"
 ) else None
 if __name__=='__main__':
     import uvicorn
